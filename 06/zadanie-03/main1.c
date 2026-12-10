@@ -1,4 +1,4 @@
-/* Zadanie 3 - odleglosc miejska dwoch punktow */
+
 #include <stdio.h>
 
 struct punkt {
