@@ -3,16 +3,21 @@
 
 #define MAX 6
 
-void wczytaj(int m[MAX][MAX], int *w, int *k)
+int czytaj_rozmiar(void)
+{
+    int x;
+    do {
+        printf("Podaj rozmiar (1-%d): ", MAX);
+        scanf("%d", &x);
+    } while (x < 1 || x > MAX);
+    return x;
+}
+
+void wczytaj(int m[MAX][MAX], int w, int k)
 {
     int i, j;
-    do {
-        printf("Podaj liczbe wierszy i kolumn (1-%d): ", MAX);
-        scanf("%d %d", w, k);
-    } while (*w < 1 || *w > MAX || *k < 1 || *k > MAX);
-
-    for (i = 0; i < *w; i++)
-        for (j = 0; j < *k; j++) {
+    for (i = 0; i < w; i++)
+        for (j = 0; j < k; j++) {
             printf("[%d][%d] = ", i + 1, j + 1);
             scanf("%d", &m[i][j]);
         }
@@ -58,8 +63,16 @@ int main(void)
             break;
 
         switch (opcja) {
-        case 1: wczytaj(a, &wa, &ka); break;
-        case 2: wczytaj(b, &wb, &kb); break;
+        case 1:
+            printf("Wiersze A. ");  wa = czytaj_rozmiar();
+            printf("Kolumny A. ");  ka = czytaj_rozmiar();
+            wczytaj(a, wa, ka);
+            break;
+        case 2:
+            printf("Wiersze B. ");  wb = czytaj_rozmiar();
+            printf("Kolumny B. ");  kb = czytaj_rozmiar();
+            wczytaj(b, wb, kb);
+            break;
         case 3:
             printf("A:\n"); wypisz(a, wa, ka);
             printf("B:\n"); wypisz(b, wb, kb);
