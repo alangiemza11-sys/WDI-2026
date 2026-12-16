@@ -7,7 +7,7 @@ int main(void)
     int i, masa;
     int lewa = 0;
     int prawa = 0;
-
+printf("Podaj mase:");
     scanf("%d", &masa);
 
     for (g[0] = -1; g[0] <= 1; g[0]++) {
