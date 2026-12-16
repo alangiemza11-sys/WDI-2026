@@ -1,4 +1,3 @@
-/* Zadanie 1 - Zgadnij liczbe */
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
